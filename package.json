@@ -1,0 +1,9 @@
+{
+  "name": "dnd-session-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Organizace Dungeons & Dragons sezení",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

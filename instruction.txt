@@ -1,0 +1,53 @@
+Vytvoř web aplikaci v node.js podle následujících požadavků:
+
+1. Základní popis
+Název procesu
+Organizace hry Dungeons and Dragons
+Cíl procesu
+Zařídit vše potřebné pro sezení hry
+Popis 
+Do skupinového chatu přijde návrh na hru DnD. Vypravěč navrhne datum a pošle jej ostatním hráčům k potvrzení. Pokud mu od nich přijde zpráva, že mohou, připraví příběh a potvrdí jim datum. Kuchař poté připraví jídlo, druhý hráč zarezervuje místo ke hraní. Nakonec se sejdou a odehrají hru.
+2. Katalog funkčních a nefunkčních požadavků
+2.1 Funkční požadavky
+
+ID	Požadavek	Vazba na TO-BE	Priorita
+P001	Systém umožní vypravěči založit novou hru	User task založit novou hru	M
+P002	Systém umožní hráčům vyplnit volné termíny	User task vyplnit volné termíny	M
+P003	Systém vybere nejvhodnější datum, které mají všichni hráči volné	Script task vybrat datum	M
+P004	Systém pošle uživatelům upozornění pro zadání volných termínů a potvrzení data	Message task Zjistit volné termíny a Potvrdit	S
+P005	Systém zarezervuje klubovnu ke hraní ve zvoleném termínu	Script task Zamluvit klubovnu	C
+
+2.2 Nefunkční požadavky
+JAK systém funguje (výkon, bezpečnost, dostupnost, použitelnost)
+Zadávání volných termínů je uživatelsky přívětivé
+Systém nevyžaduje instalaci na zařízení hráčů
+Výkonné i na pomalých zařízeních
+3. Use Case
+3.1. UC01: Založit hru
+•	Aktér: Vypravěč
+•	Vstupní podmínka: Hra nebyla založena
+•	Hlavní scénář: 1. Vypravěč založí hru 2. Systém vytvoří datovou reprezentaci hry 3. Systém rozešle hráčům dotaz na volné termíny
+•	Alternativy:
+•	Akceptační kritérium: Hráčům přijde žádost na vyplnění volných termínů
+
+3.2. UC02: Vyplnit volné termíny
+•	Aktér: Hráč
+•	Vstupní podmínka: Systém zaslal hráči dotaz na volné termíny
+•	Hlavní scénář: 1.Hráč zobrazí kalendář v systému 2. Hráč vyplní volné termíny 3. Hráč uloží zvolené termíny
+•	Alternativy: 2a. Hráč nechá volné termíny prázdné 
+•	Akceptační kritérium: V systému jsou uloženy volné termíny hráče
+3.3. UC03: Rezervace klubovny
+•	Aktér: Rezervovač klubovny
+•	Vstupní podmínka: Systém vybral datum hry
+•	Hlavní scénář: 1. Uživatel zadá systému ať zarezervuje klubovnu 2. Systém zašle požadavek na rezervaci klubovny na vybrané datum 3. Systém dostane odpověď o úspěšné rezervaci 4. Systém pošle upozornění rezervovačovi
+•	Alternativy: 3a. Systém dostane odpověď o neúspěšné rezervaci 3b. Systém odpověď nedostane
+•	Akceptační kritérium: Systém dostane odpověď o úspěšné rezervaci
+
+4. Datové entity
+
+Hra
+- Datum
+- Hráči
+Hráč
+- Volné termíny
+- Jméno
