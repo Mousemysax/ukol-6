@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Plánovač sezení</title>
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="main-column">
+      <div class="page-heading">
+        <div>
+          <h1>Hry</h1>
+        </div>
+        <button class="primary-button" id="new-game-button" type="button"><span aria-hidden="true">＋</span> Naplánovat hru</button>
+      </div>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="games-list" class="games-list" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <dialog id="game-dialog" class="dialog">
+    <form id="game-form" method="dialog">
+      <div class="dialog-head"><h2>Naplánovat hru</h2><button class="icon-button" type="button" data-close-dialog aria-label="Zavřít">×</button></div>
+      <label class="field-label" for="game-title">Název hry</label>
+      <input id="game-title" name="title" placeholder="Např. Stíny nad Vraní věží" required maxlength="80">
+      <label class="field-label" for="storyteller">Vypravěč</label>
+      <input id="storyteller" name="storyteller" placeholder="Jméno vypravěče" required maxlength="50">
+      <label class="field-label" for="players">Hráči <span>oddělte čárkou</span></label>
+      <input id="players" name="players" placeholder="Eliška, Marek, Tomáš" required>
+      <div class="field-label date-label">Navržené termíny <span>vyberte alespoň jeden</span></div>
+      <div id="date-picker" class="date-picker" aria-label="Výběr termínů"></div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Zrušit</button><button class="primary-button" type="submit">Vytvořit hru <span aria-hidden="true">→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="availability-dialog" class="dialog availability-dialog">
+    <form id="availability-form" method="dialog">
+      <div class="dialog-head"><h2 id="availability-title">Vyplnit termíny</h2><button class="icon-button" type="button" data-close-dialog aria-label="Zavřít">×</button></div>
+      <p class="dialog-copy">Označte všechny dny, kdy můžete dorazit.</p>
+      <div id="availability-dates" class="date-picker"></div>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Zrušit</button><button class="primary-button" type="submit">Uložit dostupnost <span aria-hidden="true">→</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog id="reservation-dialog" class="dialog">
+    <form id="reservation-form" method="dialog">
+      <div class="dialog-head"><h2>Zaznamenat rezervaci</h2><button class="icon-button" type="button" data-close-dialog aria-label="Zavřít">×</button></div>
+      <label class="field-label" for="reserved-by">Kdo rezervaci vyřizuje?</label>
+      <input id="reserved-by" maxlength="50" placeholder="Jméno hráče" required>
+      <fieldset class="reservation-options"><legend>Výsledek rezervace</legend><label><input type="radio" name="reservation-status" value="reserved" checked><span class="radio-card"><strong>✓</strong> Klubovna je zamluvená</span></label><label><input type="radio" name="reservation-status" value="failed"><span class="radio-card"><strong>!</strong> Rezervace nevyšla</span></label></fieldset>
+      <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Zrušit</button><button class="primary-button" type="submit">Uložit výsledek <span aria-hidden="true">→</span></button></div>
+    </form>
+  </dialog>
+</body>
+</html>
